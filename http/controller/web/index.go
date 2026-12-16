@@ -31,6 +31,13 @@ if ('%v' && !localStorage.getItem('custom-rendezvous-server')) {
 if ('%v' && !localStorage.getItem('key')) {
   localStorage.setItem('key', '%v');
 }
+(function() {
+  var h = window.location.hash || '';
+  var m = h.match(/^#\/([0-9]{6,12})/);
+  if (m && m[1]) {
+    localStorage.setItem('remote-id', m[1]);
+  }
+})();
 
 window.webclient_magic_queryonline = %d;
 window.ws_host = '%v';
